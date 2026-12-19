@@ -51,6 +51,8 @@
       border-radius: 9999px;
     }
   </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3787170905888531"
+     crossorigin="anonymous"></script>
 </head>
 <body class="min-h-screen flex flex-col">
   <!-- Top Navbar -->
@@ -454,7 +456,7 @@
     // 무광고 전용 접속: 주소 뒤에 ?adfree=1 을 붙이면 광고가 숨겨집니다.
     // 광고 다시 보기: 주소 뒤에 ?adfree=0 을 붙이세요.
     // =========================================================
-    const ADSENSE_CLIENT_ID = 'ca-pub-XXXXXXXXXXXXXXXX';
+    const ADSENSE_CLIENT_ID = 'ca-pub-3787170905888531';
     const ADSENSE_SLOT_SIDEBAR = '1111111111';
     const ADSENSE_SLOT_FEED = '2222222222';
 
@@ -486,13 +488,14 @@
       if (sidebarAd) sidebarAd.classList.remove('hidden');
       if (feedAd) feedAd.classList.remove('hidden');
 
-      const hasRealId = ADSENSE_CLIENT_ID && !ADSENSE_CLIENT_ID.includes('XXXX');
+      const hasRealSlots = ADSENSE_SLOT_SIDEBAR !== '1111111111' && ADSENSE_SLOT_FEED !== '2222222222';
+      const hasRealId = ADSENSE_CLIENT_ID && !ADSENSE_CLIENT_ID.includes('XXXX') && hasRealSlots;
       const sidebarInner = document.getElementById('ad-slot-sidebar-inner');
       const feedInner = document.getElementById('ad-slot-feed-inner');
 
       if (!hasRealId) {
         if (sidebarInner) {
-          sidebarInner.innerHTML = '<p class="text-zinc-400">Google AdSense 사이드바 광고 자리</p><p class="text-[11px] text-zinc-500 mt-1">배포 후 ADSENSE_CLIENT_ID 입력 시 송출</p>';
+          sidebarInner.innerHTML = '<p class="text-zinc-400">Google AdSense 사이드바 광고 자리</p><p class="text-[11px] text-zinc-500 mt-1">승인 후 ADSENSE_SLOT_SIDEBAR 입력 시 송출</p>';
         }
         if (feedInner) {
           feedInner.innerHTML = '<p class="text-zinc-400">Google AdSense 피드 하단 배너 광고 자리 (반응형)</p><p class="text-[11px] text-zinc-500 mt-1">본인 접속 시 ?adfree=1 을 붙이면 이 영역이 완전히 숨겨집니다.</p>';
